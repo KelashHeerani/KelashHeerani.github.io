@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kelash Heerani · AI, Data Science & Full-Stack</title>
+  <meta name="description" content="Kelash Heerani is a computer science student building machine-learning systems, data products and full-stack web applications.">
+  <meta name="theme-color" content="#05060b">
+  <script>
+    try { const t = localStorage.getItem("kh-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch {}
+  </script>
+  <link rel="preload" href="assets/fonts/bodoni-moda-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305060b'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-size='28' fill='%23f3f1ea'%3EKH%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ============ INTRO ============ -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <canvas class="loader-canvas"></canvas>
+    <div class="loader-dot"></div>
+    <div class="loader-word" data-word></div>
+    <p class="loader-sub">AI · Data Science · Full-Stack Development</p>
+    <button class="loader-skip" type="button">Skip intro</button>
+  </div>
+
+  <canvas class="space" id="space" aria-hidden="true"></canvas>
+
+  <a class="skip" href="#work">Skip to selected work</a>
+
+  <p class="draft-note" data-draft hidden>
+    Draft: project descriptions and skills are placeholders. Edit them in <code>app.js</code>, then set <code>DRAFT = false</code>.
+  </p>
+
+  <header class="top" id="site-header">
+    <div class="top-in">
+      <a class="mark" href="#home" aria-label="Kelash Heerani, back to top">Kelash Heerani</a>
+      <nav aria-label="Sections">
+        <ul>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#lab">Lab</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="icon-btn theme-btn" type="button" aria-label="Switch to light theme" aria-pressed="false" data-theme-toggle>
+        <span class="eclipse" aria-hidden="true"><i class="eclipse-sun"></i><i class="eclipse-moon"></i></span>
+      </button>
+      <button class="icon-btn kbar-btn" type="button" aria-haspopup="dialog" aria-controls="palette" aria-label="Search the site">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <kbd class="kbar-key">⌘K</kbd>
+      </button>
+    </div>
+    <div class="progress" aria-hidden="true"><i></i></div>
+  </header>
+
+  <main>
+    <!-- ============ HOME ============ -->
+    <section class="home" id="home" aria-labelledby="hello">
+      <div class="home-media" aria-hidden="true">
+        <video class="home-video" autoplay muted loop playsinline preload="auto" poster="assets/video/solar-poster.jpg">
+          <source src="assets/video/solar.webm" type="video/webm">
+          <source src="assets/video/solar.mp4" type="video/mp4">
+        </video>
+        <div class="home-shade"></div>
+      </div>
+
+      <div class="home-in">
+        <div class="home-copy">
+          <h1 id="hello" class="hello">Hi, I&rsquo;m <span class="hello-name">Kelash Heerani.</span></h1>
+          <p class="iam">
+            <span class="iam-lead">I am a</span>
+            <span class="role" aria-live="polite"><span class="role-text" data-role>Machine Learning Engineer</span></span>
+          </p>
+          <p class="home-lede">Computer science student building machine-learning systems, data products and the full-stack applications that put them in front of people.</p>
+          <div class="home-actions">
+            <a class="btn btn--primary btn--big" href="#work">View selected work</a>
+            <a class="btn btn--big" href="#contact">Contact</a>
+          </div>
+          <div class="home-meta">
+            <p class="status"><i></i><span data-status>Available for internships</span></p>
+            <div class="theme-switch">
+              <button class="pill-switch" type="button" data-theme-toggle aria-label="Switch to light theme" aria-pressed="false"><i></i></button>
+              <span class="theme-switch-label" data-theme-label>Light theme</span>
+            </div>
+          </div>
+        </div>
+
+        <figure class="portrait" id="portrait">
+          <img class="pic pic--bw" src="assets/kelash-bw.webp" alt="" width="833" height="1400" decoding="async">
+          <img class="pic pic--color" src="assets/kelash-color.webp" alt="Portrait of Kelash Heerani" width="833" height="1400" decoding="async">
+        </figure>
+      </div>
+
+      <a class="scroll-cue" href="#work" aria-label="Scroll to selected work"><i></i></a>
+    </section>
+
+    <!-- ============ WORK: planet showcase ============ -->
+    <section class="work" id="work" aria-labelledby="work-title">
+      <h2 id="work-title" class="sr-only">Selected work</h2>
+      <div class="stage" id="stage" data-state="overview">
+        <canvas class="stage-canvas" aria-hidden="true"></canvas>
+
+        <!-- overview: title centred, planet rising from the bottom -->
+        <div class="ov" aria-live="polite">
+          <h3 class="ov-title" data-title>Lecture Lens</h3>
+          <p class="ov-domain" data-domain>AI / Machine Learning</p>
+          <p class="ov-line" data-line></p>
+          <button type="button" class="btn btn--primary" data-explore>Explore project</button>
+          <p class="ov-count">Project <span data-count>1</span> of <span data-total>6</span></p>
+        </div>
+
+        <button type="button" class="side side--prev" data-prev><span class="side-dir" aria-hidden="true">Previous</span><span class="side-name" data-prev-name></span></button>
+        <button type="button" class="side side--next" data-next><span class="side-dir" aria-hidden="true">Next</span><span class="side-name" data-next-name></span></button>
+
+        <!-- explore: planet moves right, project detail on the left -->
+        <div class="ex" tabindex="-1">
+          <div class="ex-in" data-ex></div>
+        </div>
+
+        <!-- dive: inside the planet, live demo -->
+        <div class="dv" tabindex="-1">
+          <div class="dv-bar">
+            <button type="button" class="btn btn--glass" data-back>
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+              Back to project
+            </button>
+          </div>
+          <div class="dv-in" data-dv></div>
+        </div>
+
+        <div class="pager" role="tablist" aria-label="Projects" data-pager></div>
+        <p class="stage-fallback" hidden>Your browser could not start the 3D view. The project list below still works.</p>
+      </div>
+    </section>
+
+    <!-- ============ LAB ============ -->
+    <section class="deep lab" id="lab" aria-labelledby="lab-title">
+      <div class="deep-head">
+        <h2 id="lab-title" class="deep-title">Neural network lab</h2>
+        <p class="deep-kick">Deep learning · live in your browser</p>
+        <p class="deep-lede">A small neural network, written from scratch in JavaScript, learns to separate two classes of points while you watch. Change its shape, add your own points, and look inside to see what each neuron has learned.</p>
+      </div>
+      <div class="lab-app" id="lab-app"></div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section class="deep skills" id="skills" aria-labelledby="skills-title">
+      <div class="deep-head">
+        <h2 id="skills-title" class="deep-title">Skills</h2>
+        <p class="deep-kick">Four constellations · one sky</p>
+        <p class="deep-lede">The tools I use across machine learning, data science and full-stack development, mapped as constellations. Hover or tap a star to see what it connects to.</p>
+      </div>
+      <div class="constellations" id="constellations"></div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="deep about" id="about" aria-labelledby="about-title">
+      <div class="about-grid">
+        <div class="about-copy">
+          <h2 id="about-title" class="deep-title deep-title--left">About</h2>
+          <p class="deep-kick deep-kick--left">Computer science student</p>
+          <div id="about-body"></div>
+        </div>
+        <figure class="about-visual" aria-hidden="true">
+          <div class="about-person">
+            <img class="pic pic--bw" src="assets/kelash-bw.webp" alt="" width="833" height="1400" loading="lazy" decoding="async">
+            <img class="pic pic--color" src="assets/kelash-color.webp" alt="" width="833" height="1400" loading="lazy" decoding="async">
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact-card">
+        <h2 id="contact-title" class="display">Let&rsquo;s work together.</h2>
+        <p class="lede">Open to internships and junior roles in machine learning, data science and full-stack development. I usually reply within a day.</p>
+        <div class="contact-actions" id="contact-actions"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>&copy; <span id="year">2026</span> Kelash Heerani</p>
+    <!-- Planet texture maps: Solar System Scope (solarsystemscope.com), CC BY 4.0. 3D: three.js (MIT). -->
+    <a href="#home">Back to top</a>
+  </footer>
+
+
+  <!-- phones: a floating dock to move between sections -->
+  <nav class="dock" aria-label="Sections">
+    <a href="#work"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><ellipse cx="12" cy="12" rx="10" ry="3.6" transform="rotate(-20 12 12)"/></svg><span>Work</span></a>
+    <a href="#lab"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="7" r="2"/><circle cx="5" cy="17" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/><path d="M7 7l3.5-1.5M7 7l3.5 4.5M7 17l3.5-4.5M7 17l3.5 1.5M13.5 5.5 17 11M13.5 12h3.5M13.5 18.5 17 13"/></svg><span>Lab</span></a>
+    <a href="#skills"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.8 4.6 4.9.3-3.8 3.1 1.2 4.8L12 13.2 7.9 15.8l1.2-4.8L5.3 7.9l4.9-.3Z"/><path d="M4 20h.01M20 19h.01"/></svg><span>Skills</span></a>
+    <a href="#about"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg><span>About</span></a>
+    <a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><span>Contact</span></a>
+  </nav>
+
+  <dialog class="palette" id="palette" aria-label="Jump to a section or project">
+    <form method="dialog" class="palette-in">
+      <div class="palette-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <input type="text" id="palette-input" placeholder="Search projects, sections, links…" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list">
+        <kbd>Esc</kbd>
+      </div>
+      <ul class="palette-list" id="palette-list" role="listbox" aria-label="Results"></ul>
+    </form>
+  </dialog>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/vendor/three.min.js"></script>
+  <script src="assets/planet-textures.js"></script>
+  <script src="previews.js"></script>
+  <script src="lab.js"></script>
+  <script src="skills-sky.js"></script>
+  <script src="app.js"></script>
+  <script src="mobile.js"></script>
+  <script src="work3d.js"></script>
+</body>
+</html>
