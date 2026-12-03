@@ -5,7 +5,7 @@
    remove the "placeholder" labels.
    ========================================================================= */
 
-const DRAFT = true;
+const DRAFT = false;
 
 const NAME = "Kelash";   // the intro spells this, then turns it into PORTFOLIO
 const ROLES = ["Machine Learning Engineer", "Data Scientist", "Full-Stack Developer"];
